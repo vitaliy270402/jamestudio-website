@@ -634,6 +634,33 @@ h3 {
   gap: 0.75rem;
 }
 
+.stars {
+  margin: 0 0 0.65rem;
+  color: var(--orange);
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+
+.quote-review {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.quote-review blockquote {
+  flex: 1;
+}
+
+.quote-review figcaption {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.review-actions {
+  margin: 1.25rem 0 0;
+}
+
 .quote {
   margin: 0;
   background: #fff;
@@ -1687,7 +1714,7 @@ h3 {
   }
 
   .quotes {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .steps {

@@ -102,6 +102,35 @@ const description = `${site.legalName} remodels and renovates homes in ${site.se
     </div>
   </section>
 
+  <section class="section cream" aria-labelledby="reviews-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="reviews-heading">What Our Customers Say</h2>
+        <p>{site.yelp.label}</p>
+        <SocialLinks />
+      </div>
+      <div class="quotes">
+        {
+          reviews.map((review) => (
+            <figure class="quote quote-review">
+              <p class="stars" aria-label={`${review.stars} out of 5 stars`}>
+                <span aria-hidden="true">{"★".repeat(review.stars)}{"☆".repeat(5 - review.stars)}</span>
+              </p>
+              <blockquote>{review.quote}</blockquote>
+              <figcaption>
+                {review.name}
+                <span>{review.date}</span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <p class="review-actions">
+        <a class="btn btn-navy" href={site.yelp.url} target="_blank" rel="noopener">Read all reviews on Yelp</a>
+      </p>
+    </div>
+  </section>
+
   <section class="cta-band" aria-labelledby="mid-cta">
     <div class="wrap">
       <p class="eyebrow">Free estimate</p>
@@ -110,31 +139,6 @@ const description = `${site.legalName} remodels and renovates homes in ${site.se
       <div class="cta-actions">
         <a class="btn btn-orange" href="/contact/">Get a Free Estimate</a>
         <a class="btn btn-ghost-light" href={`tel:${site.phoneTel}`}>Call {site.phoneDisplay}</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section cream" aria-labelledby="reviews-heading">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="reviews-heading">What customers say</h2>
-        <p>{site.yelp.label}. Quoted here the way they were written.</p>
-        <SocialLinks />
-      </div>
-      <div class="quotes">
-        {
-          reviews.map((review) => (
-            <figure class="quote quote-review">
-              <blockquote>{review.quote}</blockquote>
-              <figcaption>
-                {review.name}
-                <span>
-                  {review.source}, {review.date}
-                </span>
-              </figcaption>
-            </figure>
-          ))
-        }
       </div>
     </div>
   </section>

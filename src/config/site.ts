@@ -1,3 +1,5 @@
+import reviewsData from "../data/reviews.json";
+
 /**
  * Jamestudio Construction — business configuration.
  *
@@ -98,8 +100,8 @@ export const site = {
   yelp: {
     url: "https://www.yelp.com/biz/jamestudio-construction-desoto",
     rating: "5.0",
-    reviewCount: 7,
-    label: "5.0 stars from 7 reviews on Yelp",
+    reviewCount: 8,
+    label: "5.0 stars on Yelp, 8 reviews",
   },
 
   facebook: {
@@ -169,43 +171,7 @@ export const site = {
   },
 };
 
-export const reviews = [
-  {
-    name: "Shannon G.",
-    date: "August 3, 2021",
-    source: "Yelp",
-    quote:
-      "If you want an honest construction company that does the absolute best work, is always on time and pays attention to detail, then look no further and hire Jamestudio Construction.",
-  },
-  {
-    name: "Rich S.",
-    date: "June 17, 2023",
-    source: "Yelp",
-    quote:
-      "James did an excellent job. In today's 'never hear back' from construction companies, James followed up, followed through, and finished the job as promised.",
-  },
-  {
-    name: "Hasnain S.",
-    date: "November 9, 2020",
-    source: "Yelp",
-    quote:
-      "I've got nothing but good things to say about James and his team. From punctuality to attention to detail, this team exceeded all my expectations. Would definitely hire again!",
-  },
-  {
-    name: "Wolfgang D.",
-    date: "April 13, 2021",
-    source: "Yelp",
-    quote:
-      "Jamestudio Construction provided me with a wonderful remodeling experience. The workers, Aaron and Marcos, were friendly, punctual, and courteous...",
-  },
-  {
-    name: "Kathleen P.",
-    date: "January 9, 2022",
-    source: "Yelp",
-    quote:
-      "Highly recommend James and his team. His services were completed in a timely and professional manner...",
-  },
-] as const;
+export const reviews = reviewsData;
 
 export const faqs = [
   {
@@ -629,6 +595,33 @@ export function businessJsonLd(origin: string) {
       addressCountry: site.address.country,
     })),
     sameAs: [site.yelp.url, site.facebook.url],
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: site.yelp.rating,
+      reviewCount: String(site.yelp.reviewCount),
+      bestRating: "5",
+      worstRating: "1",
+    },
+    review: reviews.map((review) => ({
+      "@type": "Review",
+      author: {
+        "@type": "Person",
+        name: review.name,
+      },
+      datePublished: review.datePublished,
+      reviewBody: review.quote,
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: String(review.stars),
+        bestRating: "5",
+        worstRating: "1",
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "Yelp",
+        url: site.yelp.url,
+      },
+    })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Home improvement services",

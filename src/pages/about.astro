@@ -8,7 +8,7 @@ import { crewPhotos } from "../data/gallery";
 import { reviews, services, site } from "../config/site";
 
 const title = `About ${site.legalName} | ${site.titlePlace}`;
-const description = `${site.legalName} is a small remodeling crew for ${site.serviceAreaLabel}. Insured, with a warranty. ${site.yelp.label}.`;
+const description = `${site.legalName} is a small remodeling crew for ${site.serviceAreaLabel}. Fully insured, with a warranty. ${site.yelp.label}.`;
 const crew = crewPhotos().slice(0, 4);
 ---
 
@@ -31,6 +31,11 @@ const crew = crewPhotos().slice(0, 4);
         {site.legalName} remodels and renovates homes in {site.serviceAreaLabel}. James Koban runs the work with a small crew. Customers come back to the same things: the quality of the work, showing up on time, following through, and paying attention to the details.
       </p>
       <p>{site.taglines[1]} {site.taglines[2]}</p>
+      <ul class="badges">
+        <li>Fully Insured</li>
+        <li>Warranty on the work</li>
+        <li>Free estimates</li>
+      </ul>
       <p>{site.yelp.label}</p>
       <SocialLinks />
       <h2>On the job</h2>

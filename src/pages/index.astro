@@ -38,7 +38,7 @@ const comparisons = [
   },
 ];
 const title = `Jamestudio Construction | Remodels in ${site.titlePlace}`;
-const description = `${site.legalName} remodels and renovates homes in ${site.serviceAreaLabel}. A small crew, insured, with a warranty. Call ${site.phoneDisplay}.`;
+const description = `${site.legalName} remodels and renovates homes in ${site.serviceAreaLabel}. A small crew, fully insured, with a warranty. Call ${site.phoneDisplay}.`;
 ---
 
 <BaseLayout title={title} description={description}>
@@ -64,7 +64,7 @@ const description = `${site.legalName} remodels and renovates homes in ${site.se
         <a class="btn btn-ghost-light" href={`tel:${site.phoneTel}`}>Call {site.phoneDisplay}</a>
       </div>
       <ul class="trust">
-        <li>Insured</li>
+        <li>Fully Insured</li>
         <li>Warranty on the work</li>
         <li>{site.yelp.label}</li>
       </ul>
@@ -250,7 +250,7 @@ const description = `${site.legalName} remodels and renovates homes in ${site.se
       </div>
       <div class="faq">
         {
-          faqs.map((item) => (
+          faqs.slice(0, 4).map((item) => (
             <details>
               <summary>{item.question}</summary>
               <p>{item.answer}</p>
@@ -258,6 +258,9 @@ const description = `${site.legalName} remodels and renovates homes in ${site.se
           ))
         }
       </div>
+      <p style="margin-top:1rem">
+        <a class="btn btn-navy" href="/faq/">See all questions</a>
+      </p>
     </div>
   </section>
 

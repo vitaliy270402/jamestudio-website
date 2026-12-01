@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Photo from "../components/Photo.astro";
-import { categories, categoryLabel, extraPhotos, photos, storySteps } from "../data/gallery";
+import { extraPhotos, galleryTab, galleryTabLabel, galleryTabs, photoSentence, photos, storySteps } from "../data/gallery";
 import { site } from "../config/site";
 
 const title = `Project Gallery | ${site.legalName}`;
@@ -70,31 +70,35 @@ const comparisons = [
     <div class="wrap gallery-browser">
       <p class="note" style="margin-bottom:0.8rem">Tap a photo to open it larger.</p>
       <input class="sr-only" type="radio" name="cat" id="cat-all" checked />
-      {categories.map((category) => <input class="sr-only" type="radio" name="cat" id={`cat-${category.id}`} />)}
+      {galleryTabs.map((tab) => <input class="sr-only" type="radio" name="cat" id={`cat-${tab.id}`} />)}
       <div class="filters" role="radiogroup" aria-label="Filter projects">
         <label class="filter" for="cat-all">All</label>
-        {categories.map((category) => <label class="filter" for={`cat-${category.id}`}>{category.label}</label>)}
+        {galleryTabs.map((tab) => <label class="filter" for={`cat-${tab.id}`}>{tab.label}</label>)}
       </div>
       <ul class="photo-grid">
         {
-          all.map((photo) => (
-            <li class="card photo-card" id={photo.id} data-cat={photo.services.length ? photo.category : "extra"}>
-              <button type="button" class="shot" data-caption={photo.caption}>
-                <div class="frame-fill">
-                  <Photo
-                    src={photo.src}
-                    alt={photo.alt}
-                    sizes="(min-width: 980px) 340px, (min-width: 720px) 45vw, 100vw"
-                        widths={photo.soft ? [320, 480] : [400, 720]}
-                  />
-                </div>
-                <span class="caption">
-                  {photo.caption}
-                  {photo.services.length > 0 && <span class="cat-tag">{categoryLabel(photo.category)}</span>}
-                </span>
-              </button>
-            </li>
-          ))
+          all.map((photo) => {
+            const tab = galleryTab(photo);
+            const sentence = photoSentence(photo);
+            return (
+              <li class="card photo-card" id={photo.id} data-cat={tab}>
+                <button type="button" class="shot" data-caption={sentence}>
+                  <div class="frame-fill">
+                    <Photo
+                      src={photo.src}
+                      alt={photo.alt}
+                      sizes="(min-width: 980px) 340px, (min-width: 720px) 45vw, 100vw"
+                      widths={photo.soft ? [320, 480] : [400, 720]}
+                    />
+                  </div>
+                  <span class="caption">
+                    {sentence}
+                    <span class="cat-tag">{galleryTabLabel(tab)}</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })
         }
       </ul>
       {

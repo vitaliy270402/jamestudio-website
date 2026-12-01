@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import logo from "../assets/brand/logo-drive.jpg";
 import SocialLinks from "./SocialLinks.astro";
-import { site } from "../config/site";
+import { site, smsHref } from "../config/site";
 
 const year = new Date().getFullYear();
 ---
@@ -36,6 +36,7 @@ const year = new Date().getFullYear();
       </div>
       <div class="footer-contact">
         <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
+        <a href={smsHref()}>Text us</a>
         <a href={`mailto:${site.email}`}>{site.email}</a>
         <p>{site.facebook.label}</p>
         <p>{site.serviceAreaLabel}</p>
@@ -43,6 +44,7 @@ const year = new Date().getFullYear();
       <nav class="footer-links" aria-label="Footer">
         <a href="/services/">Services</a>
         <a href="/gallery/">Gallery</a>
+        <a href="/faq/">FAQ</a>
         <a href="/about/">About</a>
         <a href="/contact/">Free estimate</a>
       </nav>

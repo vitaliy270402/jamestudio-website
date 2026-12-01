@@ -336,11 +336,15 @@ h3 {
   bottom: 0;
   z-index: 45;
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 0.5rem;
+  grid-template-columns: 1fr 1fr 1.15fr;
+  gap: 0.4rem;
   padding: 0.55rem 0.7rem calc(0.55rem + env(safe-area-inset-bottom));
   background: var(--navy);
   box-shadow: 0 -10px 30px rgba(15, 14, 30, 0.28);
+}
+
+.header-text {
+  display: none;
 }
 
 .callbar .btn {
@@ -444,6 +448,24 @@ h3 {
 
 .trust a:hover {
   border-color: var(--navy);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.9rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badges li {
+  border: 1px solid var(--line);
+  background: var(--cream);
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  font-weight: 600;
+  font-size: 0.95rem;
 }
 
 .hero-visual {
@@ -1073,6 +1095,13 @@ h3 {
   margin: 0.5rem 0 1rem;
 }
 
+@media (min-width: 980px) {
+  .filters {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
+
 .filter {
   flex: 0 0 auto;
   border: 2px solid var(--line);
@@ -1087,35 +1116,29 @@ h3 {
 }
 
 .gallery-browser:has(#cat-all:checked) .filter[for="cat-all"],
-.gallery-browser:has(#cat-pergolas:checked) .filter[for="cat-pergolas"],
-.gallery-browser:has(#cat-fences:checked) .filter[for="cat-fences"],
-.gallery-browser:has(#cat-bathrooms:checked) .filter[for="cat-bathrooms"],
 .gallery-browser:has(#cat-kitchens:checked) .filter[for="cat-kitchens"],
-.gallery-browser:has(#cat-hardscape:checked) .filter[for="cat-hardscape"],
-.gallery-browser:has(#cat-painting:checked) .filter[for="cat-painting"],
+.gallery-browser:has(#cat-bathrooms:checked) .filter[for="cat-bathrooms"],
+.gallery-browser:has(#cat-tile-flooring:checked) .filter[for="cat-tile-flooring"],
+.gallery-browser:has(#cat-decks-pergolas:checked) .filter[for="cat-decks-pergolas"],
+.gallery-browser:has(#cat-fences:checked) .filter[for="cat-fences"],
+.gallery-browser:has(#cat-siding-paint:checked) .filter[for="cat-siding-paint"],
 .gallery-browser:has(#cat-roofing:checked) .filter[for="cat-roofing"],
-.gallery-browser:has(#cat-decks:checked) .filter[for="cat-decks"],
-.gallery-browser:has(#cat-openings:checked) .filter[for="cat-openings"],
-.gallery-browser:has(#cat-flooring:checked) .filter[for="cat-flooring"],
-.gallery-browser:has(#cat-remodels:checked) .filter[for="cat-remodels"],
-.gallery-browser:has(#cat-carpentry:checked) .filter[for="cat-carpentry"] {
+.gallery-browser:has(#cat-concrete:checked) .filter[for="cat-concrete"],
+.gallery-browser:has(#cat-other:checked) .filter[for="cat-other"] {
   border-color: var(--navy);
   background: var(--navy);
   color: #fff;
 }
 
-.gallery-browser:has(#cat-pergolas:checked) .card:not([data-cat="pergolas"]),
-.gallery-browser:has(#cat-fences:checked) .card:not([data-cat="fences"]),
-.gallery-browser:has(#cat-bathrooms:checked) .card:not([data-cat="bathrooms"]),
 .gallery-browser:has(#cat-kitchens:checked) .card:not([data-cat="kitchens"]),
-.gallery-browser:has(#cat-hardscape:checked) .card:not([data-cat="hardscape"]),
-.gallery-browser:has(#cat-painting:checked) .card:not([data-cat="painting"]),
+.gallery-browser:has(#cat-bathrooms:checked) .card:not([data-cat="bathrooms"]),
+.gallery-browser:has(#cat-tile-flooring:checked) .card:not([data-cat="tile-flooring"]),
+.gallery-browser:has(#cat-decks-pergolas:checked) .card:not([data-cat="decks-pergolas"]),
+.gallery-browser:has(#cat-fences:checked) .card:not([data-cat="fences"]),
+.gallery-browser:has(#cat-siding-paint:checked) .card:not([data-cat="siding-paint"]),
 .gallery-browser:has(#cat-roofing:checked) .card:not([data-cat="roofing"]),
-.gallery-browser:has(#cat-decks:checked) .card:not([data-cat="decks"]),
-.gallery-browser:has(#cat-openings:checked) .card:not([data-cat="openings"]),
-.gallery-browser:has(#cat-flooring:checked) .card:not([data-cat="flooring"]),
-.gallery-browser:has(#cat-remodels:checked) .card:not([data-cat="remodels"]),
-.gallery-browser:has(#cat-carpentry:checked) .card:not([data-cat="carpentry"]) {
+.gallery-browser:has(#cat-concrete:checked) .card:not([data-cat="concrete"]),
+.gallery-browser:has(#cat-other:checked) .card:not([data-cat="other"]) {
   display: none;
 }
 
@@ -1647,7 +1670,8 @@ h3 {
     font-size: 1rem;
   }
 
-  .header-call {
+  .header-call,
+  .header-text {
     width: auto;
     height: auto;
     min-height: 3rem;
@@ -1658,6 +1682,12 @@ h3 {
     font-weight: 700;
     letter-spacing: 0.04em;
     font-size: 1.25rem;
+    text-decoration: none;
+  }
+
+  .header-text {
+    display: inline-flex;
+    align-items: center;
   }
 
   .header-call span {

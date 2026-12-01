@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Photo from "../../components/Photo.astro";
 import { areas, type AreaPage } from "../../data/areas";
 import { photos } from "../../data/gallery";
+import { breadcrumbJsonLd, cityFaqs, faqJsonLd } from "../../data/seo";
 import { services, site, smsHref } from "../../config/site";
 
 export function getStaticPaths() {
@@ -33,6 +34,13 @@ const shots = area.photos.map((id) => {
 });
 const origin = (Astro.site ?? new URL(site.siteUrl)).toString().replace(/\/$/, "");
 const pageUrl = `${origin}/areas/${area.slug}/`;
+const faqs = cityFaqs(area.name);
+const faqLd = faqJsonLd(faqs);
+const crumbsLd = breadcrumbJsonLd(origin, [
+  { name: "Home", path: "/" },
+  { name: "Service area", path: "/areas/" },
+  { name: area.name, path: `/areas/${area.slug}/` },
+]);
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": ["HomeAndConstructionBusiness", "LocalBusiness"],
@@ -118,7 +126,20 @@ const jsonLd = {
           ))
         }
       </ul>
+      <h2 style="margin-top: 2.5rem">Questions about work in {area.name}</h2>
+      <div class="faq" style="margin-top:0.8rem">
+        {
+          faqs.map((item) => (
+            <details>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))
+        }
+      </div>
     </div>
   </section>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(crumbsLd)} />
 </BaseLayout>

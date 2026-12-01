@@ -17,6 +17,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.includes("/thank-you"),
+      lastmod: new Date(),
     }),
   ],
 });

@@ -51,12 +51,13 @@ const crew = crewPhotos().slice(0, 4);
         {
           reviews.map((review) => (
             <figure class="quote quote-review">
+              <p class="stars" aria-label={`${review.stars} out of 5 stars`}>
+                <span aria-hidden="true">{"★".repeat(review.stars)}{"☆".repeat(5 - review.stars)}</span>
+              </p>
               <blockquote>{review.quote}</blockquote>
               <figcaption>
                 {review.name}
-                <span>
-                  {review.source}, {review.date}
-                </span>
+                <span>{review.date}</span>
               </figcaption>
             </figure>
           ))

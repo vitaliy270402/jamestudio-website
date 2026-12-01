@@ -37,7 +37,7 @@ const description = `Request a free estimate from ${site.legalName} in ${site.se
         <p><a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></p>
         <p><a href={smsHref()}>Text us</a></p>
         <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-        <p>{site.displayArea}</p>
+        <p><a href="/areas/">{site.displayArea}</a></p>
         <p>{site.yelp.label}</p>
         <SocialLinks />
         <ul class="badges">

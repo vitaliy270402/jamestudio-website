@@ -1,0 +1,75 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { areas } from "../../data/areas";
+import { site, smsHref } from "../../config/site";
+
+const title = `Service Area | ${site.legalName}`;
+const description = `${site.legalName} is based in Cedar Hill, TX, and serves the southern Dallas–Fort Worth area, including Midlothian, Mansfield, DeSoto, Dallas, and nearby cities.`;
+const origin = (Astro.site ?? new URL(site.siteUrl)).toString().replace(/\/$/, "");
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: site.legalName,
+  url: `${origin}/areas/`,
+  telephone: "+1-254-833-7392",
+  email: site.email,
+  image: `${origin}/brand/logo-drive.jpg`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Cedar Hill",
+    addressRegion: "TX",
+    addressCountry: "US",
+  },
+  areaServed: areas.map((area) => ({
+    "@type": "City",
+    name: area.name,
+    addressRegion: "TX",
+    addressCountry: "US",
+  })),
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <header class="page-hero">
+    <div class="wrap">
+      <ol class="crumbs">
+        <li><a href="/">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li>Service area</li>
+      </ol>
+      <h1>Service area</h1>
+      <p>
+        {site.legalName} is based in Cedar Hill, Texas, and serves the southern Dallas–Fort Worth area.
+      </p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <ul class="badges">
+        <li>Fully Insured</li>
+        <li>Warranty on the work</li>
+        <li>Free estimates</li>
+        <li>{site.yelp.label}</li>
+      </ul>
+      <div class="cta-actions" style="margin: 1.25rem 0 2rem">
+        <a class="btn btn-orange" href="/contact/">Get a Free Estimate</a>
+        <a class="btn btn-navy" href={`tel:${site.phoneTel}`}>Call {site.phoneDisplay}</a>
+        <a class="btn btn-ghost" href={smsHref()}>Text us</a>
+      </div>
+      <ul class="service-grid">
+        {
+          areas.map((area) => (
+            <li>
+              <a class="service-card" href={`/areas/${area.slug}/`}>
+                <h2>{area.name}, TX</h2>
+                <p>{area.card}</p>
+                <span>View {area.name}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</BaseLayout>

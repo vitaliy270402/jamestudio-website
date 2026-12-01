@@ -193,7 +193,7 @@ export const faqs = [
   {
     question: "How long does a typical project take?",
     answer:
-      "It depends on the scope. Bathrooms often take a few weeks, kitchens several weeks, and decks or fences often take days to a couple of weeks. The exact timeline is in your written estimate.",
+      "It depends on the scope. Bathrooms can take about a week, kitchens several weeks, and fences typically take 1 to 5 days depending on the scope. The exact timeline is in your written estimate.",
   },
   {
     question: "Do you handle permits?",

@@ -1,3 +1,4 @@
+import { areas } from "../data/areas";
 import reviewsData from "../data/reviews.json";
 
 /**
@@ -597,7 +598,7 @@ export function businessJsonLd(origin: string) {
   const url = origin.replace(/\/$/, "");
   return {
     "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
+    "@type": ["HomeAndConstructionBusiness", "LocalBusiness"],
     "@id": `${url}/#business`,
     name: site.legalName,
     alternateName: site.name,
@@ -611,18 +612,19 @@ export function businessJsonLd(origin: string) {
     founder: {
       "@type": "Person",
       name: site.owner,
+      jobTitle: "Owner",
     },
     address: {
       "@type": "PostalAddress",
-      addressRegion: site.address.region,
-      addressCountry: site.address.country,
+      addressLocality: "Cedar Hill",
+      addressRegion: "TX",
     },
-    areaServed: site.cities.map((city) => ({
+    areaServed: areas.map((area) => ({
       "@type": "City",
-      name: city.name,
-      addressRegion: site.address.region,
-      addressCountry: site.address.country,
+      name: area.name,
+      addressRegion: "TX",
     })),
+    serviceType: services.map((service) => service.name),
     sameAs: [site.yelp.url, site.facebook.url],
     aggregateRating: {
       "@type": "AggregateRating",

@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { faqPageJsonLd, faqs, site } from "../config/site";
+
+const title = `FAQ | ${site.legalName}`;
+const description = `Free estimates, service area, insurance, timelines, permits, and payments for ${site.legalName}.`;
+const jsonLd = faqPageJsonLd();
+---
+
+<BaseLayout title={title} description={description}>
+  <header class="page-hero">
+    <div class="wrap">
+      <ol class="crumbs">
+        <li><a href="/">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li>FAQ</li>
+      </ol>
+      <h1>Questions people ask</h1>
+      <p>Straight answers before you call. The written contract is what the job follows.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <div class="faq">
+        {
+          faqs.map((item) => (
+            <details>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+      <p class="note" style="margin-top:1.5rem">
+        All final details, pricing, and timelines are subject to a written contract.
+      </p>
+      <p style="margin-top:1.25rem">
+        <a class="btn btn-orange" href="/contact/">Get a Free Estimate</a>
+      </p>
+    </div>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</BaseLayout>

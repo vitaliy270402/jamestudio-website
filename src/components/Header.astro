@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import logo from "../assets/brand/logo-drive.jpg";
-import { serviceGroups, services, site } from "../config/site";
+import { serviceGroups, services, site, smsHref } from "../config/site";
 
 ---
 
@@ -19,6 +19,7 @@ import { serviceGroups, services, site } from "../config/site";
 
     <nav class="desktop-nav" aria-label="Primary">
       <a href="/gallery/">Gallery</a>
+      <a href="/faq/">FAQ</a>
       <details class="services-drop">
         <summary>Services</summary>
         <div class="services-panel">
@@ -53,6 +54,7 @@ import { serviceGroups, services, site } from "../config/site";
       </svg>
       <span>Call {site.phoneDisplay}</span>
     </a>
+    <a class="header-text" href={smsHref()}>Text us</a>
     <a class="btn btn-orange header-estimate" href="/contact/">Get a Free Estimate</a>
 
     <details class="menu">
@@ -60,6 +62,7 @@ import { serviceGroups, services, site } from "../config/site";
       <div class="menu-panel">
         <a href="/">Home</a>
         <a href="/gallery/">Gallery</a>
+        <a href="/faq/">FAQ</a>
         <a href="/about/">About</a>
         <a href="/contact/">Get a Free Estimate</a>
         {

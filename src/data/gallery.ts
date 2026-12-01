@@ -28,6 +28,23 @@ export const categories = [
 ] as const;
 
 export type CategoryId = (typeof categories)[number]["id"];
+
+/** Homepage and gallery filters. Photos keep their original category. */
+export const galleryTabs = [
+  { id: "kitchens", label: "Kitchens" },
+  { id: "bathrooms", label: "Bathrooms" },
+  { id: "tile-flooring", label: "Tile & Flooring" },
+  { id: "decks-pergolas", label: "Decks & Pergolas" },
+  { id: "fences", label: "Fences" },
+  { id: "siding-paint", label: "Siding & Exterior Paint" },
+  { id: "roofing", label: "Roofing" },
+  { id: "concrete", label: "Concrete & Hardscape" },
+  { id: "other", label: "Other" },
+] as const;
+
+export type GalleryTabId = (typeof galleryTabs)[number]["id"];
+
+const concretePhotoIds = new Set(["484167216", "484788982"]);
 export type StoryId =
   | "patio"
   | "tub"
@@ -482,4 +499,33 @@ export function storySteps(id: StoryId) {
 
 export function categoryLabel(id: CategoryId) {
   return categories.find((category) => category.id === id)?.label ?? id;
+}
+
+export function galleryTab(photo: { id: string; category: CategoryId; services: readonly string[] }): GalleryTabId {
+  if (photo.services.length === 0) return "other";
+  if (photo.category === "kitchens") return "kitchens";
+  if (photo.category === "bathrooms") return "bathrooms";
+  if (photo.category === "flooring") return "tile-flooring";
+  if (photo.category === "fences") return "fences";
+  if (photo.category === "painting") return "siding-paint";
+  if (photo.category === "hardscape") return "concrete";
+  if (photo.category === "decks") return "decks-pergolas";
+  if (photo.category === "pergolas") {
+    return concretePhotoIds.has(photo.id) ? "concrete" : "decks-pergolas";
+  }
+  if (photo.category === "roofing") {
+    const siding = photo.services.includes("siding") || photo.services.includes("painting");
+    return siding ? "siding-paint" : "roofing";
+  }
+  return "other";
+}
+
+export function galleryTabLabel(id: GalleryTabId) {
+  return galleryTabs.find((tab) => tab.id === id)?.label ?? id;
+}
+
+/** One sentence from the existing alt text. Does not add details that are not already in the catalog. */
+export function photoSentence(photo: { alt: string }) {
+  const alt = photo.alt.trim();
+  return /[.!?]$/.test(alt) ? alt : `${alt}.`;
 }

@@ -43,13 +43,15 @@ export const site = {
   taglines: [
     "We take care of your home needs!",
     "Quality of work and friendly atmosphere are our priorities!",
-    "We are insured and give warranty!",
+    "We are fully insured and give warranty!",
   ],
   description:
     "Jamestudio Construction is a small, hands-on crew for home remodeling and renovation in Cedar Hill, Midlothian, Mansfield, DeSoto, and the rest of Dallas–Fort Worth.",
 
   phoneDisplay: "(254) 833-7392",
   phoneTel: "+12548337392",
+  /** Prefilled text for the Text / Text us links. */
+  smsBody: "Hi James, I'd like a free estimate for ",
 
   /**
    * Public email. This is the only address the site prints, the only address
@@ -175,28 +177,55 @@ export const reviews = reviewsData;
 
 export const faqs = [
   {
-    question: "Where do you work?",
+    question: "Do you offer free estimates?",
+    answer:
+      "Yes. The consultation and estimate are free. Call (254) 833-7392 or send the form with your name, city, and what you want done. James follows up.",
+  },
+  {
+    question: "What areas do you serve?",
     answer:
       "Cedar Hill, Midlothian, Mansfield, DeSoto, and the rest of Dallas–Fort Worth. Past jobs also include work in McKinney and Garland.",
   },
   {
-    question: "Who shows up?",
-    answer:
-      "James and a small crew. The same people who walk the job are the people doing the work.",
+    question: "Are you insured?",
+    answer: "Yes. Jamestudio Construction is fully insured.",
   },
   {
-    question: "Are you insured?",
-    answer: "Yes. Jamestudio Construction is insured and gives a warranty on the work.",
+    question: "How long does a typical project take?",
+    answer:
+      "It depends on the scope. Bathrooms often take a few weeks, kitchens several weeks, and decks or fences often take days to a couple of weeks. The exact timeline is in your written estimate.",
+  },
+  {
+    question: "Do you handle permits?",
+    answer: "We help with permits required by your city as part of the job when needed.",
+  },
+  {
+    question: "Who does the work?",
+    answer:
+      "James and his own small crew. The same people who walk the job are the people doing the work.",
+  },
+  {
+    question: "How do payments work?",
+    answer:
+      "A typical job starts with a deposit to schedule the work and buy materials. Larger jobs use progress payments, and the final payment is due when the work is complete. The exact schedule is in your contract.",
+  },
+  {
+    question: "Do you offer a warranty?",
+    answer:
+      "Yes. Jamestudio Construction gives a warranty on the work. What it covers is in your written contract.",
+  },
+  {
+    question: "Can I stay home during the remodel?",
+    answer: "Usually, yes. The crew keeps the work area clean and contained.",
+  },
+  {
+    question: "What should I do before the estimate?",
+    answer: "Photos of the space, a few ideas of what you want, and a budget range help James prepare.",
   },
   {
     question: "What kind of projects do you take?",
     answer:
       "Kitchen and bath remodels, whole-home remodels, drywall, tile installation, micro cement, interior and exterior paint, flooring, siding, fencing, pergolas and decks, metal R-panel roofs, covers, and carports, windows and doors, framing, concrete, demolition, and skid steer services. On a remodel, the crew can also help with cabinetry, plumbing, electrical, and HVAC.",
-  },
-  {
-    question: "How do I get a price?",
-    answer:
-      "Call (254) 833-7392 or send the form with your name, city, and what you want done. James follows up.",
   },
 ] as const;
 
@@ -207,10 +236,10 @@ export const services: Service[] = [
     seoName: "Complete House Remodeling",
     group: "Remodels",
     summary: "Whole-home remodeling for homeowners who want one contractor on the job.",
-    meta: "Complete house remodeling in Dallas & Fort Worth, TX by Jamestudio Construction. Insured, with a warranty. Call for a free estimate.",
+    meta: "Complete house remodeling in Dallas & Fort Worth, TX by Jamestudio Construction. Fully Insured, with a warranty. Call for a free estimate.",
     paragraphs: [
       "A whole-home remodel is easier with one small crew on it from demo to the last detail. Jamestudio Construction takes that on for homeowners in Cedar Hill, Midlothian, Mansfield, DeSoto, and the rest of Dallas–Fort Worth.",
-      "James and the crew handle the building work, and they can help with cabinetry, plumbing, electrical, and HVAC as part of the job. The company is insured and gives a warranty. Call or send the rooms you want redone.",
+      "James and the crew handle the building work, and they can help with cabinetry, plumbing, electrical, and HVAC as part of the job. The company is fully insured and gives a warranty. Call or send the rooms you want redone.",
     ],
     includes: ["Kitchens and baths", "Flooring and paint", "Cabinetry help", "Plumbing, electrical, and HVAC help"],
   },
@@ -223,7 +252,7 @@ export const services: Service[] = [
     meta: "Bathroom remodeling in Dallas & Fort Worth, TX. Showers, tubs, vanities, and tile by Jamestudio Construction. Free estimates for the Dallas and Fort Worth area.",
     paragraphs: [
       "Bathroom remodeling in the Dallas and Fort Worth area. Jamestudio Construction remodels bathrooms for local homeowners.",
-      "Recent projects include tiled showers, tub replacements, vanities, and floor tile. The company is insured and gives a warranty.",
+      "Recent projects include tiled showers, tub replacements, vanities, and floor tile. The company is fully insured and gives a warranty.",
     ],
   },
   {
@@ -235,7 +264,7 @@ export const services: Service[] = [
     meta: "Kitchen remodeling in Dallas & Fort Worth, TX. Request a free estimate from Jamestudio Construction.",
     paragraphs: [
       "Kitchen remodeling is one of the services Jamestudio Construction offers homeowners in the Dallas and Fort Worth area.",
-      "Tell James what you want changed and he will follow up with a free estimate. The company is insured and gives a warranty.",
+      "Tell James what you want changed and he will follow up with a free estimate. The company is fully insured and gives a warranty.",
     ],
   },
   {
@@ -247,7 +276,7 @@ export const services: Service[] = [
     meta: "Tub, shower, and tile installation in Dallas & Fort Worth, TX. Jamestudio Construction replaces tubs and builds tiled showers across the Dallas and Fort Worth area.",
     paragraphs: [
       "Jamestudio Construction installs tubs, showers, and tile for homeowners in the Dallas and Fort Worth area.",
-      "Recent work includes a tub replacement, subway-tile and hexagon showers, a stone-look shower, and a gray tile shower with a niche. Insured, with a warranty.",
+      "Recent work includes a tub replacement, subway-tile and hexagon showers, a stone-look shower, and a gray tile shower with a niche. Fully Insured, with a warranty.",
     ],
   },
   {
@@ -284,7 +313,7 @@ export const services: Service[] = [
     meta: "Custom wood decks in Cedar Hill, Midlothian, Mansfield & DeSoto, TX. Jamestudio Construction builds decks for a hot tub, an outdoor kitchen, or around existing trees.",
     paragraphs: [
       "Custom decks built to fit your backyard and make the most of usable space, whether it's for a hot tub or an outdoor kitchen, we can do them all.",
-      "Recent decks include straight and curved layouts, railings, steps, and a deck built around a mature tree. Insured, with a warranty.",
+      "Recent decks include straight and curved layouts, railings, steps, and a deck built around a mature tree. Fully Insured, with a warranty.",
     ],
   },
   {
@@ -296,7 +325,7 @@ export const services: Service[] = [
     meta: "Concrete work in Cedar Hill, Midlothian, Mansfield & DeSoto, TX. Patios, driveways, sidewalks, and retaining walls by Jamestudio Construction.",
     paragraphs: [
       "Jamestudio Construction does concrete patios, driveways, sidewalks, and retaining walls in Cedar Hill, Midlothian, Mansfield, DeSoto, and the rest of Dallas–Fort Worth.",
-      "Recent work includes patio slabs poured before a cover went up, and a sidewalk pour. The company is insured and gives a warranty.",
+      "Recent work includes patio slabs poured before a cover went up, and a sidewalk pour. The company is fully insured and gives a warranty.",
     ],
     includes: ["Patios", "Driveways", "Sidewalks", "Retaining walls"],
   },
@@ -334,7 +363,7 @@ export const services: Service[] = [
     meta: "Siding in Cedar Hill, Midlothian, Mansfield & DeSoto, TX. Hardie board, LP SmartSide, cedar, and stucco by Jamestudio Construction.",
     paragraphs: [
       "Siding including Hardie board, LP SmartSide, cedar siding, or stucco, to make your home look fresh and protect it from harsh Texas weather.",
-      "Recent exterior work includes cedar siding and a stucco repair. The company is insured and gives a warranty.",
+      "Recent exterior work includes cedar siding and a stucco repair. The company is fully insured and gives a warranty.",
     ],
     includes: ["Hardie board", "LP SmartSide", "Cedar siding", "Stucco"],
   },
@@ -348,7 +377,7 @@ export const services: Service[] = [
     meta: "Wood framing in Cedar Hill, Midlothian, Mansfield & DeSoto, TX. Additions, remodels, beams, and layout changes by Jamestudio Construction.",
     paragraphs: [
       "Wood framing for additions, remodels, structural beams, open-concept spaces, and layout changes.",
-      "Recent framing includes the posts and rafters under a patio cover, and walls opened up during a remodel. The company is insured and gives a warranty.",
+      "Recent framing includes the posts and rafters under a patio cover, and walls opened up during a remodel. The company is fully insured and gives a warranty.",
     ],
     includes: ["Additions", "Remodels", "Structural beams", "Open-concept spaces", "Layout changes"],
   },
@@ -374,7 +403,7 @@ export const services: Service[] = [
     meta: "Shingle roofing in Cedar Hill, Midlothian, Mansfield & DeSoto, TX by Jamestudio Construction.",
     paragraphs: [
       "Jamestudio Construction installs asphalt shingle roofs in Cedar Hill, Midlothian, Mansfield, DeSoto, and the rest of Dallas–Fort Worth.",
-      "Recent work includes architectural shingles on a dormer and shingles meeting a new metal patio roof. The company is insured and gives a warranty.",
+      "Recent work includes architectural shingles on a dormer and shingles meeting a new metal patio roof. The company is fully insured and gives a warranty.",
     ],
   },
   {
@@ -386,7 +415,7 @@ export const services: Service[] = [
     meta: "House repairs in Dallas & Fort Worth, TX. Jamestudio Construction handles home repairs across the Dallas and Fort Worth area. Free estimates.",
     paragraphs: [
       "Jamestudio Construction handles house repairs for homeowners in the Dallas and Fort Worth area.",
-      "Describe what broke or what you want fixed. Quality of work and a friendly atmosphere are the priorities, and the company is insured and gives a warranty.",
+      "Describe what broke or what you want fixed. Quality of work and a friendly atmosphere are the priorities, and the company is fully insured and gives a warranty.",
     ],
   },
   {
@@ -398,7 +427,7 @@ export const services: Service[] = [
     meta: "Demolition in Cedar Hill, Midlothian, Mansfield & DeSoto, TX. Interior demo and complete structure removal by Jamestudio Construction.",
     paragraphs: [
       "Interior demolition before a remodel, or complete structure removal.",
-      "On a recent bathroom, the old finishes came out before the new tub and tile. Jamestudio Construction also tears down houses and outbuildings and hauls off the debris. The company is insured and gives a warranty.",
+      "On a recent bathroom, the old finishes came out before the new tub and tile. Jamestudio Construction also tears down houses and outbuildings and hauls off the debris. The company is fully insured and gives a warranty.",
     ],
     includes: ["Interior demolition", "Complete structure removal"],
   },
@@ -411,7 +440,7 @@ export const services: Service[] = [
     meta: "Water damage mitigation in Dallas & Fort Worth, TX. Extraction, demo, drying, and moisture monitoring by Jamestudio Construction.",
     paragraphs: [
       "Jamestudio Construction does water damage mitigation for homeowners in the Dallas and Fort Worth area.",
-      "The work covers extraction, demo, drying, and moisture monitoring. The company is insured and gives a warranty. Call if you have an active leak.",
+      "The work covers extraction, demo, drying, and moisture monitoring. The company is fully insured and gives a warranty. Call if you have an active leak.",
     ],
     includes: ["Extraction", "Demo", "Drying", "Moisture monitoring"],
   },
@@ -425,7 +454,7 @@ export const services: Service[] = [
     meta: "Flooring and tile in Cedar Hill, Midlothian, Mansfield & DeSoto, TX. LVP, laminate, hardwood, carpet, epoxy, and porcelain tile by Jamestudio Construction.",
     paragraphs: [
       "Flooring and tile are part of the remodel work Jamestudio Construction does for homeowners in Cedar Hill, Midlothian, Mansfield, DeSoto, and the rest of Dallas–Fort Worth.",
-      "Recent work includes large-format porcelain tile. The crew also installs LVP, laminate, hardwood, carpet, and epoxy. The company is insured and gives a warranty.",
+      "Recent work includes large-format porcelain tile. The crew also installs LVP, laminate, hardwood, carpet, and epoxy. The company is fully insured and gives a warranty.",
     ],
     includes: ["LVP", "Laminate", "Hardwood", "Carpet", "Epoxy", "Large-format porcelain tile"],
   },
@@ -438,7 +467,7 @@ export const services: Service[] = [
     meta: "New window and door installation in Cedar Hill, Midlothian, Mansfield & DeSoto, TX by Jamestudio Construction.",
     paragraphs: [
       "Jamestudio Construction installs new windows and doors in Cedar Hill, Midlothian, Mansfield, DeSoto, and the rest of Dallas–Fort Worth.",
-      "Recent work includes a new exterior door and new windows. The company is insured and gives a warranty.",
+      "Recent work includes a new exterior door and new windows. The company is fully insured and gives a warranty.",
     ],
   },
   {
@@ -450,7 +479,7 @@ export const services: Service[] = [
     meta: "Hardscape and stone work in Cedar Hill, Midlothian, Mansfield & DeSoto, TX. Planters, walkways, and drainage by Jamestudio Construction.",
     paragraphs: [
       "Jamestudio Construction builds hardscape and stonework for homeowners in Cedar Hill, Midlothian, Mansfield, DeSoto, and the rest of Dallas–Fort Worth.",
-      "Recent work includes travertine walkways, stone planters, wall cladding, and trench drains. The company is insured and gives a warranty.",
+      "Recent work includes travertine walkways, stone planters, wall cladding, and trench drains. The company is fully insured and gives a warranty.",
     ],
     includes: ["Stone planters", "Walkways", "Wall cladding", "Drainage"],
   },
@@ -463,7 +492,7 @@ export const services: Service[] = [
     meta: "Drywall in Cedar Hill, Midlothian, Mansfield & DeSoto, TX. Jamestudio Construction hangs and finishes drywall on remodels.",
     paragraphs: [
       "Jamestudio Construction hangs and finishes drywall on remodels in Cedar Hill, Midlothian, Mansfield, DeSoto, and the rest of Dallas–Fort Worth.",
-      "Recent whole-home work includes new drywall on bedrooms and arched openings. The company is insured and gives a warranty.",
+      "Recent whole-home work includes new drywall on bedrooms and arched openings. The company is fully insured and gives a warranty.",
     ],
   },
   {
@@ -475,7 +504,7 @@ export const services: Service[] = [
     meta: "Tile installation in Cedar Hill, Midlothian, Mansfield & DeSoto, TX by Jamestudio Construction. Floors, walls, showers, and backsplashes.",
     paragraphs: [
       "Jamestudio Construction installs tile on floors, walls, showers, and backsplashes in Cedar Hill, Midlothian, Mansfield, DeSoto, and the rest of Dallas–Fort Worth.",
-      "Recent work includes shower tile, large-format floor tile, and a marble-look kitchen backsplash. The company is insured and gives a warranty.",
+      "Recent work includes shower tile, large-format floor tile, and a marble-look kitchen backsplash. The company is fully insured and gives a warranty.",
     ],
   },
   {
@@ -487,7 +516,7 @@ export const services: Service[] = [
     meta: "Micro cement in Cedar Hill, Midlothian, Mansfield & DeSoto, TX. Thin cement finishes for floors and walls by Jamestudio Construction.",
     paragraphs: [
       "Jamestudio Construction applies micro cement, a thin cement finish, on floors and walls in Cedar Hill, Midlothian, Mansfield, DeSoto, and the rest of Dallas–Fort Worth.",
-      "Tell James which rooms you want done. The company is insured and gives a warranty.",
+      "Tell James which rooms you want done. The company is fully insured and gives a warranty.",
     ],
   },
   {
@@ -499,7 +528,7 @@ export const services: Service[] = [
     meta: "Skid steer services in Cedar Hill, Midlothian, Mansfield & DeSoto, TX. Grading, cleanup, and material moving by Jamestudio Construction.",
     paragraphs: [
       "Jamestudio Construction uses a skid steer for grading, cleanup, and moving material on job sites in Cedar Hill, Midlothian, Mansfield, DeSoto, and the rest of Dallas–Fort Worth.",
-      "Tell James what the site needs. The company is insured and gives a warranty.",
+      "Tell James what the site needs. The company is fully insured and gives a warranty.",
     ],
   },
 ];
@@ -642,4 +671,23 @@ export function businessJsonLd(origin: string) {
 
 export function gaId() {
   return /^G-[A-Z0-9]+$/.test(site.gaMeasurementId) ? site.gaMeasurementId : "";
+}
+
+export function smsHref() {
+  return `sms:${site.phoneTel}?body=${encodeURIComponent(site.smsBody)}`;
+}
+
+export function faqPageJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
 }

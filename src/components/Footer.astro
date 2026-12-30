@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import logo from "../assets/brand/logo-drive.jpg";
 import SocialLinks from "./SocialLinks.astro";
+import { areas } from "../data/areas";
 import { site, smsHref } from "../config/site";
 
 const year = new Date().getFullYear();
@@ -52,6 +53,14 @@ const year = new Date().getFullYear();
       </nav>
     </div>
     <div class="wrap">
+      <nav class="footer-cities" aria-label="Service area cities">
+        <p class="footer-cities-title">Service areas</p>
+        <ul>
+          {areas.map((area) => (
+            <li><a href={`/areas/${area.slug}/`}>{area.name}</a></li>
+          ))}
+        </ul>
+      </nav>
       <p class="legal">© {year} {site.legalName}. All rights reserved.</p>
     </div>
   </div>

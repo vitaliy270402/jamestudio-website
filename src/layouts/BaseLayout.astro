@@ -53,6 +53,40 @@ const jsonLd = businessJsonLd(origin);
             is:inline
             set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(ga)});`}
           />
+          <script is:inline>
+            (function () {
+              function track(name, params) {
+                try {
+                  if (typeof window.gtag === "function") {
+                    var data = { page_path: window.location.pathname, transport_type: "beacon" };
+                    if (params) { for (var key in params) data[key] = params[key]; }
+                    window.gtag("event", name, data);
+                  }
+                } catch (error) {}
+              }
+              function onClick(event) {
+                if (event.type === "auxclick" && event.button !== 1) return;
+                var target = event.target;
+                if (target && target.nodeType !== 1) target = target.parentElement;
+                var link = target && target.closest ? target.closest("a[href]") : null;
+                if (!link) return;
+                var href = (link.getAttribute("href") || "").trim().toLowerCase();
+                if (href.indexOf("tel:") === 0) track("click_to_call");
+                else if (href.indexOf("sms:") === 0) track("click_to_text");
+              }
+              document.addEventListener("click", onClick, true);
+              document.addEventListener("auxclick", onClick, true);
+              if (window.location.pathname === "/thank-you/" || window.location.pathname === "/thank-you") {
+                try {
+                  var pending = sessionStorage.getItem("jamestudio-estimate-fallback");
+                  sessionStorage.removeItem("jamestudio-estimate-fallback");
+                  if (pending && Date.now() - Number(pending) < 30 * 60 * 1000) {
+                    track("generate_lead", { form_id: "estimate", lead_source: "quote_form" });
+                  }
+                } catch (error) {}
+              }
+            })();
+          </script>
         </>
       )
     }

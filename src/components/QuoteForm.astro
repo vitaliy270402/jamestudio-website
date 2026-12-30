@@ -415,6 +415,20 @@ const maxBytes = site.uploads.maxBytes;
         status.textContent = "";
         success.hidden = false;
         success.focus();
+        // Analytics must never turn a successful submission into a retry.
+        try {
+          const analytics = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+          if (typeof analytics === "function") {
+            analytics("event", "generate_lead", {
+              form_id: "estimate",
+              lead_source: "quote_form",
+              page_path: window.location.pathname,
+              transport_type: "beacon",
+            });
+          }
+        } catch {
+          // Ignore analytics errors.
+        }
       } catch {
         const note = form.querySelector<HTMLInputElement>('[name="Drive files"]')
           ?? document.createElement("input");
@@ -428,6 +442,12 @@ const maxBytes = site.uploads.maxBytes;
         reply.name = "_replyto";
         reply.value = values.email;
         if (!reply.parentElement) form.append(reply);
+        // The native fallback redirects to /thank-you/, which records the lead once.
+        try {
+          sessionStorage.setItem("jamestudio-estimate-fallback", String(Date.now()));
+        } catch {
+          // Ignore storage errors.
+        }
         form.submit();
       }
     }

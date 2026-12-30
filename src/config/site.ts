@@ -103,8 +103,7 @@ export const site = {
   yelp: {
     url: "https://www.yelp.com/biz/jamestudio-construction-desoto",
     rating: "5.0",
-    reviewCount: 8,
-    label: "5.0 stars on Yelp, 8 reviews",
+    label: "5.0 stars on Yelp",
   },
 
   facebook: {
@@ -621,18 +620,11 @@ export function businessJsonLd(origin: string) {
     },
     areaServed: areas.map((area) => ({
       "@type": "City",
-      name: area.name,
+      name: area.slug === "irving" ? "Irving" : area.name,
       addressRegion: "TX",
     })),
     serviceType: services.map((service) => service.name),
     sameAs: [site.yelp.url, site.facebook.url],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: site.yelp.rating,
-      reviewCount: String(site.yelp.reviewCount),
-      bestRating: "5",
-      worstRating: "1",
-    },
     review: reviews.map((review) => ({
       "@type": "Review",
       author: {

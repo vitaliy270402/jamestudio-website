@@ -137,7 +137,7 @@ export const site = {
    * Google Analytics 4 measurement ID. Leave "" to keep the tag off the site.
    * Example: "G-XXXXXXXXXX"
    */
-  gaMeasurementId: "",
+  gaMeasurementId: "G-ZBMDM66HXN",
 
   form: {
     /**

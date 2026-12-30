@@ -1,0 +1,310 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Photo from "../../components/Photo.astro";
+import { getImage } from "astro:assets";
+import { photos } from "../../data/gallery";
+import {
+  blogPosts,
+  formatBlogDate,
+  renderInline,
+  sortedBlogPosts,
+  type BlogPost,
+} from "../../data/blog";
+import { breadcrumbJsonLd, faqJsonLd } from "../../data/seo";
+import { site, smsHref } from "../../config/site";
+
+export function getStaticPaths() {
+  return blogPosts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+
+function findPhoto(id: string) {
+  const photo = photos.find((item) => item.id === id);
+  if (!photo) throw new Error(`Missing blog photo ${id} for ${post.slug}`);
+  return photo;
+}
+
+const hero = findPhoto(post.photoId);
+const gallery = (post.galleryIds ?? []).map(findPhoto);
+const more = sortedBlogPosts()
+  .filter((item) => item.slug !== post.slug)
+  .slice(0, 3);
+
+const origin = (Astro.site ?? new URL(site.siteUrl)).toString().replace(/\/$/, "");
+const pageUrl = `${origin}/blog/${post.slug}/`;
+const heroImage = await getImage({ src: hero.src, width: 1200, format: "jpg" });
+const heroImageUrl = new URL(heroImage.src, origin + "/").toString();
+
+const title = `${post.seoTitle} | ${site.legalName}`;
+const description = post.description;
+
+const crumbsLd = breadcrumbJsonLd(origin, [
+  { name: "Home", path: "/" },
+  { name: "Blog", path: "/blog/" },
+  { name: post.title, path: `/blog/${post.slug}/` },
+]);
+const faqLd = post.faqs.length > 0 ? faqJsonLd(post.faqs) : null;
+const postLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.title,
+  description: post.description,
+  image: [heroImageUrl],
+  datePublished: post.datePublished,
+  dateModified: post.dateModified,
+  keywords: post.keywords.join(", "),
+  inLanguage: "en-US",
+  mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+  url: pageUrl,
+  author: {
+    "@type": "Organization",
+    name: site.legalName,
+    url: origin,
+  },
+  publisher: {
+    "@type": "HomeAndConstructionBusiness",
+    name: site.legalName,
+    url: origin,
+    telephone: site.phoneTel,
+    logo: {
+      "@type": "ImageObject",
+      url: `${origin}/brand/logo-drive.jpg`,
+    },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Cedar Hill",
+      addressRegion: "TX",
+      addressCountry: "US",
+    },
+  },
+};
+---
+
+<BaseLayout title={title} description={description} ogImage={heroImage.src}>
+  <header class="page-hero">
+    <div class="wrap">
+      <ol class="crumbs">
+        <li><a href="/">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/blog/">Blog</a></li>
+        <li aria-hidden="true">/</li>
+        <li>{post.title}</li>
+      </ol>
+      <h1>{post.title}</h1>
+      <p class="post-meta">
+        By {site.legalName} · <time datetime={post.datePublished}>{formatBlogDate(post.datePublished)}</time>
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap post-layout">
+      <article class="post">
+        <figure class="post-hero">
+          <Photo
+            src={hero.src}
+            alt={hero.alt}
+            sizes="(min-width: 780px) 720px, 100vw"
+            widths={[480, 720, 960, 1200]}
+            priority
+          />
+          <figcaption>{hero.caption}</figcaption>
+        </figure>
+
+        <div class="prose post-body">
+          {
+            post.body.map((block) => {
+              if (block.type === "h2") return <h2>{block.text}</h2>;
+              if (block.type === "h3") return <h3>{block.text}</h3>;
+              if (block.type === "ul")
+                return (
+                  <ul>
+                    {block.items.map((item) => (
+                      <li set:html={renderInline(item)} />
+                    ))}
+                  </ul>
+                );
+              if (block.type === "ol")
+                return (
+                  <ol>
+                    {block.items.map((item) => (
+                      <li set:html={renderInline(item)} />
+                    ))}
+                  </ol>
+                );
+              if (block.type === "note") return <p class="note" set:html={renderInline(block.text)} />;
+              return <p set:html={renderInline(block.text)} />;
+            })
+          }
+        </div>
+
+        {
+          gallery.length > 0 && (
+            <div class="post-gallery">
+              <h2>From our projects</h2>
+              <ul class="photo-grid">
+                {gallery.map((photo) => (
+                  <li class="photo-card">
+                    <div class="frame-fill">
+                      <Photo
+                        src={photo.src}
+                        alt={photo.alt}
+                        sizes="(min-width: 780px) 350px, 100vw"
+                        widths={photo.soft ? [320, 480] : [400, 720]}
+                      />
+                    </div>
+                    <figcaption>{photo.caption}</figcaption>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+
+        {
+          post.faqs.length > 0 && (
+            <div class="post-faq">
+              <h2>Common questions</h2>
+              <div class="faq">
+                {post.faqs.map((item) => (
+                  <details>
+                    <summary>{item.question}</summary>
+                    <p set:html={renderInline(item.answer)} />
+                  </details>
+                ))}
+              </div>
+            </div>
+          )
+        }
+
+        <aside class="post-cta">
+          <p class="eyebrow">Free estimate</p>
+          <h2>Talk with James about your project</h2>
+          <p>
+            {site.legalName} is a small, hands-on crew based in Cedar Hill, serving southern
+            Dallas–Fort Worth. Consultations and estimates are free.
+          </p>
+          <div class="cta-actions">
+            <a class="btn btn-orange" href="/contact/">Get a Free Estimate</a>
+            <a class="btn btn-navy" href={`tel:${site.phoneTel}`}>Call {site.phoneDisplay}</a>
+            <a class="btn btn-ghost" href={smsHref()}>Text us</a>
+          </div>
+          <p class="note">All final details subject to a written contract.</p>
+        </aside>
+
+        <nav class="post-related" aria-label="Related pages">
+          <h2>Related pages</h2>
+          <ul class="related">
+            {post.related.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </article>
+
+      {
+        more.length > 0 && (
+          <aside class="post-more">
+            <h2>More guides</h2>
+            <ul class="related">
+              {more.map((item) => (
+                <li>
+                  <a href={`/blog/${item.slug}/`}>{item.title}</a>
+                </li>
+              ))}
+            </ul>
+            <p style="margin-top:1rem">
+              <a href="/blog/">All blog posts</a>
+            </p>
+          </aside>
+        )
+      }
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(postLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(crumbsLd)} />
+  {faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
+</BaseLayout>
+
+<style>
+  .post-layout {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 980px) {
+    .post-layout {
+      grid-template-columns: minmax(0, 1fr) 280px;
+      align-items: start;
+    }
+  }
+  .post {
+    display: grid;
+    gap: 2rem;
+    min-width: 0;
+  }
+  .post-meta {
+    margin-top: 0.6rem;
+  }
+  .post-hero {
+    margin: 0;
+  }
+  .post-hero :global(img) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .post-hero figcaption {
+    margin-top: 0.4rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .post-body :global(ol) {
+    padding-left: 1.3rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .post-body :global(ul) {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .post-body h2,
+  .post-body h3 {
+    margin-top: 0.8rem;
+  }
+  .post-body :global(a) {
+    text-decoration: underline;
+  }
+  .post-gallery .photo-grid {
+    margin-top: 0.8rem;
+  }
+  @media (min-width: 720px) {
+    .post-gallery .photo-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .post-faq .faq {
+    margin-top: 0.8rem;
+  }
+  .post-cta {
+    background: #fff;
+    border-left: 4px solid #f27e17;
+    padding: 1.25rem 1.4rem;
+    display: grid;
+    gap: 0.7rem;
+  }
+  .post-related .related,
+  .post-more .related {
+    margin-top: 0.8rem;
+  }
+</style>

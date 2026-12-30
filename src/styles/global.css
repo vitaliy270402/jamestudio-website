@@ -1871,3 +1871,176 @@ h3 {
     transition: none !important;
   }
 }
+
+/* Homepage hero: unobstructed finished-project photo */
+.hero.hero-photo-first {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 0;
+}
+
+.hero-photo-first .hero-media {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--navy);
+}
+
+.hero-photo-first .hero-media picture,
+.hero-photo-first .hero-media img {
+  object-position: center center;
+}
+
+.hero-photo-first .hero-copy {
+  width: min(var(--wrap), calc(100% - 1.5rem));
+  max-width: none;
+}
+
+@media (min-width: 900px) {
+  .hero.hero-photo-first {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    min-height: min(42rem, calc(100svh - 5.35rem));
+  }
+
+  .hero-photo-first .hero-media {
+    grid-column: 2;
+    grid-row: 1;
+    aspect-ratio: auto;
+    min-height: 34rem;
+  }
+
+  .hero-photo-first .hero-copy {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    width: 100%;
+    padding: 3.5rem clamp(1.5rem, 4vw, 4rem);
+  }
+}
+
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.chip-link {
+  padding: 0;
+}
+
+.chip-link a {
+  display: block;
+  padding: 0.35rem 0.7rem;
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.chip-link:hover {
+  border-color: var(--orange);
+}
+
+.footer-cities {
+  margin-top: 1.8rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.footer-cities-title {
+  margin: 0 0 0.6rem;
+  font-weight: 700;
+}
+
+.footer-cities ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.2rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-cities a {
+  display: inline-block;
+  padding: 0.2rem 0;
+  text-decoration: none;
+}
+
+.footer-cities a:hover {
+  color: var(--orange);
+  text-decoration: underline;
+}
+
+.city-intro {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.city-intro-photo {
+  margin: 0;
+}
+
+.city-intro-photo picture,
+.city-intro-photo img {
+  display: block;
+  width: 100%;
+}
+
+.city-intro-photo img {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.city-intro-photo figcaption {
+  margin-top: 0.45rem;
+  color: #efeae3;
+  font-size: 0.9rem;
+}
+
+.city-planning {
+  max-width: 48rem;
+}
+
+.city-planning p {
+  margin: 0.8rem 0 0;
+}
+
+.city-planning h2 {
+  margin-top: 1.6rem;
+}
+
+.city-neighbors {
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .city-intro {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 2.5rem;
+  }
+}
+
+/* Keep the estimate form within narrow screens */
+@media (max-width: 380px) {
+  .contact-grid,
+  .form,
+  .fields,
+  .field {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-grid > div,
+  .form .field,
+  .form .fields {
+    min-width: 0;
+  }
+
+  .contact-aside a {
+    overflow-wrap: anywhere;
+  }
+}

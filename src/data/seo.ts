@@ -16,8 +16,6 @@ const permits = "We help with permits required by your city as part of the job w
 
 const insured = "Yes. Jamestudio Construction is fully insured.";
 
-const cityNames = areas.map((area) => area.name).join(", ");
-
 export function serviceFaqs(service: Service): FaqItem[] {
   return [
     {
@@ -39,31 +37,6 @@ export function serviceFaqs(service: Service): FaqItem[] {
     {
       question: `Do you give a free estimate for ${service.name.toLowerCase()}?`,
       answer: freeEstimate,
-    },
-  ];
-}
-
-export function cityFaqs(city: string): FaqItem[] {
-  return [
-    {
-      question: `Do you serve ${city}, TX?`,
-      answer: `Yes. Jamestudio Construction is based in Cedar Hill and serves ${city} as part of the southern Dallas–Fort Worth area. The city pages cover ${cityNames}.`,
-    },
-    {
-      question: `Do you give free estimates in ${city}?`,
-      answer: freeEstimate,
-    },
-    {
-      question: "How long does a typical project take?",
-      answer: projectTimeline,
-    },
-    {
-      question: `Do you handle permits in ${city}?`,
-      answer: permits,
-    },
-    {
-      question: `What affects the cost of a project in ${city}?`,
-      answer: `The price depends on the scope, the materials, and the condition of the existing work. Jamestudio Construction does not list prices on the site. The written estimate is the price, and final details are in the written contract.`,
     },
   ];
 }

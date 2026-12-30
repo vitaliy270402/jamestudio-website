@@ -22,7 +22,7 @@ const jsonLd = {
   },
   areaServed: areas.map((area) => ({
     "@type": "City",
-    name: area.name,
+    name: area.slug === "irving" ? "Irving" : area.name,
     addressRegion: "TX",
     addressCountry: "US",
   })),

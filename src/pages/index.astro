@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Photo from "../components/Photo.astro";
+import { areas } from "../data/areas";
 import SocialLinks from "../components/SocialLinks.astro";
 import {
   categoryLabel,
@@ -11,7 +12,7 @@ import {
 } from "../data/gallery";
 import { faqs, reviews, serviceGroups, services, site } from "../config/site";
 
-const heroPhoto = photos.find((photo) => photo.file === "travertine-estate-pool-patio-pavers-after.jpg");
+const heroPhoto = photos.find((photo) => photo.file === "tan-house-back-porch-siding-after.jpg");
 if (!heroPhoto) {
   throw new Error("Home hero image is missing.");
 }
@@ -42,17 +43,16 @@ const description = `${site.legalName} remodels and renovates homes in ${site.se
 ---
 
 <BaseLayout title={title} description={description}>
-  <section class="hero">
+  <section class="hero hero-photo-first">
     <div class="hero-media">
       <Photo
         src={heroPhoto.src}
-        alt={heroPhoto.alt}
-        sizes="100vw"
-        widths={[720, 1200, 1600]}
+        alt="Finished covered back porch and tan siding on a ranch house"
+        sizes="(min-width: 900px) 60vw, 100vw"
+        widths={[480, 720, 1024, 1200, 1600]}
         priority={true}
       />
     </div>
-    <div class="hero-scrim" aria-hidden="true"></div>
     <div class="wrap hero-copy">
       <p class="eyebrow">Cedar Hill · Midlothian · Mansfield · DeSoto</p>
       <h1>{site.tagline}</h1>
@@ -126,6 +126,7 @@ const description = `${site.legalName} remodels and renovates homes in ${site.se
         }
       </div>
       <p class="review-actions">
+        <a class="btn btn-orange" href="https://g.page/r/CYwqcW45CLkkEBM/review" target="_blank" rel="noopener noreferrer">Review us on Google</a>
         <a class="btn btn-navy" href={site.yelp.url} target="_blank" rel="noopener">Read all reviews on Yelp</a>
       </p>
     </div>
@@ -279,12 +280,27 @@ const description = `${site.legalName} remodels and renovates homes in ${site.se
       </div>
       <ul class="chips">
         {
-          site.cities.map((city) => (
-            <li class="chip">
-              {city.name}
-              {city.role === "past" && <small>Past work</small>}
-            </li>
-          ))
+          areas.map((area) => {
+            const city = site.cities.find((item) => item.name === (area.slug === "irving" ? "Irving" : area.name));
+            return (
+              <li class="chip chip-link">
+                <a href={`/areas/${area.slug}/`}>
+                  {area.name}
+                  {city?.role === "past" && <small>Past work</small>}
+                </a>
+              </li>
+            );
+          })
+        }
+        {
+          site.cities
+            .filter((city) => !areas.some((area) => (area.slug === "irving" ? "Irving" : area.name) === city.name))
+            .map((city) => (
+              <li class="chip">
+                {city.name}
+                {city.role === "past" && <small>Past work</small>}
+              </li>
+            ))
         }
       </ul>
     </div>
